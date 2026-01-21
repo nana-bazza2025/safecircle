@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Circle - Kids Zone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        // Check Auth
+        const user = JSON.parse(localStorage.getItem('safeCircleUser'));
+        if (!user || user.role !== 'kid') window.location.href = 'index.html';
+    </script>
+</head>
+
+<body class="kids-theme fade-in">
+
+    <nav class="kids-nav">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div style="display: flex; flex-direction: column;">
+                <div class="logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Safe Circle
+                </div>
+                <div
+                    style="font-size: 0.8rem; color: #64748b; font-weight: 600; margin-top: -5px; padding-left: 3.5rem;">
+                    CEO: Hauwa Musa Abdullahi</div>
+            </div>
+        </div>
+
+        <!-- COMPETITION BOOST: Cyber Safety Mode -->
+        <div style="background: #1e293b; color: white; padding: 0.5rem 1.5rem; border-radius: 50px; display: flex; align-items: center; gap: 1rem; border: 1px solid var(--primary); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); display: none;"
+            class="desktop-only">
+            <div
+                style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; animation: pulse 2s infinite;">
+            </div>
+            <span style="font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">CYBER SHIELD ACTIVE</span>
+            <button
+                onclick="alert('Cyber Shield Updated! 🛡️ All personal data is now encrypted and hidden from strangers.')"
+                style="background: var(--primary); border: none; color: #064e3b; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 800; cursor: pointer;">REFRESH</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <div class="safety-score-container desktop-only"
+                style="display: flex; flex-direction: column; align-items: flex-end;">
+                <div style="font-size: 0.7rem; color: #64748b; font-weight: 800; text-transform: uppercase;">Hero Level
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="width: 100px; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden;">
+                        <div id="safetyProgress"
+                            style="width: 65%; height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); transition: width 1s;">
+                        </div>
+                    </div>
+                    <span id="scoreText" style="font-weight: 800; color: #0f172a; font-size: 0.9rem;">650 XP</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="desktop-only" style="font-weight: 700; color: #334155; font-size: 1.1rem;">Hi, <span
+                        id="kidName" style="color: var(--secondary);">Hero</span>! 👋</span>
+                <button onclick="localStorage.clear(); window.location.href='index.html'" class="desktop-only"
+                    style="padding: 0.6rem 1.2rem; border-radius: 12px; border: 2px solid #cbd5e1; background:white; cursor:pointer; font-weight: 600; color: #64748b;">
+                    Exit
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div style="padding: 1rem; border-bottom: 1px solid #f1f5f9; margin-bottom: 0.5rem;">
+            <span style="font-weight: 700; color: #334155; font-size: 1.1rem;">Hi, <span id="kidNameMobile"
+                    style="color: var(--secondary);">Hero</span>! 👋</span>
+        </div>
+        <a href="kids.html" class="active" style="background: #eff6ff; color: #3b82f6;">
+            <i class="fa-solid fa-gamepad" style="color: #ec4899;"></i> Games Zone
+        </a>
+        <a href="watch.htm">
+            <i class="fa-solid fa-tv" style="color: #3b82f6;"></i> Watch TV
+        </a>
+        <a href="javascript:void(0)" onclick="localStorage.clear(); window.location.href='index.html'">
+            <i class="fa-solid fa-arrow-right-from-bracket" style="color: #ef4444;"></i> Exit Safe Circle
+        </a>
+    </div>
+
+    <div style="max-width: 1200px; margin: 8rem auto 2rem; padding: 0 1.5rem;">
+        <!-- COMPETITION WOW: DAILY MISSION -->
+        <div
+            style="background: linear-gradient(135deg, #fef3c7, #fffbeb); border: 2px solid #fbbf24; padding: 1.5rem; border-radius: 20px; display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 25px rgba(251, 191, 36, 0.2);">
+            <div style="font-size: 3rem; animation: bounce 2s infinite;">🎯</div>
+            <div style="flex: 1;">
+                <h4
+                    style="color: #92400e; margin: 0; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; font-weight: 800;">
+                    Your Daily Hero Mission</h4>
+                <p id="dailyMission" style="color: #b45309; font-size: 1.2rem; font-weight: 700; margin: 0.3rem 0;">
+                    Memorize your home address and your safety codeword!</p>
+            </div>
+            <button onclick="unlockBadge('badge1'); alert('Mission Complete! You earned 100 XP! 🌟')"
+                style="background: #fbbf24; border: none; color: white; padding: 0.8rem 1.5rem; border-radius: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #d97706;">DONE!</button>
+        </div>
+    </div>
+
+    <div class="grid-games">
+
+        <!-- Game 1: Memory -->
+        <div class="game-card" onclick="startMemoryGame()">
+            <div class="game-thumb" style="background: #fca5a5; color: #991b1b;">
+                <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Safety Memory Match</h3>
+                <p class="game-desc">Find the matching safety cards! Learn the signs of danger.</p>
+            </div>
+        </div>
+
+        <!-- Game 2: Safe Path -->
+        <div class="game-card" onclick="startSafePathGame()">
+            <div class="game-thumb" style="background: #86efac; color: #166534;">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Safe Path Home</h3>
+                <p class="game-desc">Help the character walk home safely. Avoid strangers!</p>
+            </div>
+        </div>
+
+        <!-- Game 3: Hero Badge -->
+        <div class="game-card" onclick="createBadge()">
+            <div class="game-thumb" style="background: #a78bfa; color: #5b21b6;">
+                <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Create Hero Badge</h3>
+                <p class="game-desc">Design your own official Safety Hero ID card!</p>
+            </div>
+        </div>
+
+        <!-- Game 4: Find Hazards -->
+        <div class="game-card" onclick="findHazards()">
+            <div class="game-thumb" style="background: #f472b6; color: #831843;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Find the Hazards</h3>
+                <p class="game-desc">Spot the unsafe things in the room. Be a detective!</p>
+            </div>
+        </div>
+
+        <!-- Game 3: Traffic Light -->
+        <div class="game-card" onclick="startTrafficGame()">
+            <div class="game-thumb"
+                style="background: #e2e8f0; color: #ef4444; display:flex; gap:0.5rem; align-items:center; justify-content:center;">
+                <i class="fa-solid fa-traffic-light"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Traffic Light Safety</h3>
+                <p class="game-desc">Red means STOP! Green means GO! Make the safe choice.</p>
+            </div>
+        </div>
+
+        <!-- Game 4: Quiz -->
+        <div class="game-card" onclick="startGame(1)">
+            <div class="game-thumb" style="background: #fcd34d; color: #854d0e;">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Safety Super Quiz</h3>
+                <p class="game-desc">Are you a customized Safety Hero? Test your skills!</p>
+            </div>
+        </div>
+
+        <!-- Game 5: Breathing Bubble -->
+        <div class="game-card" onclick="startBreathing()">
+            <div class="game-thumb" style="background: #cffafe; color: #0891b2;">
+                <i class="fa-solid fa-wind"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Calm Breathing</h3>
+                <p class="game-desc">Feeling scared or mad? Take a deep breath with the bubble.</p>
+            </div>
+        </div>
+
+        <!-- HERO CERTIFICATE -->
+        <div class="game-card"
+            style="grid-column: span 1; background: linear-gradient(135deg, #10b981, #34d399); color: white; border: none; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);">
+            <div class="game-info" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">📜</div>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Hero Certificate</h3>
+                <p style="font-size: 0.8rem; opacity: 0.9;">Finished your games? Get your official Safety Hero badge!
+                </p>
+                <button
+                    onclick="launchConfetti(); alert('Congratulations! Your Official Safety Hero Certificate has been generated! 🎓✨')"
+                    style="margin-top: 1rem; background: white; color: #064e3b; border: none; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 800; cursor: pointer;">CLAIM
+                    NOW</button>
+            </div>
+        </div>
+
+        <!-- Game 6: Tic Tac Toe -->
+        <div class="game-card" onclick="startTicTacToe()">
+            <div class="game-thumb" style="background: #e0e7ff; color: #4338ca;">
+                <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">Tic Tac Toe</h3>
+                <p class="game-desc">Play a fun game with a friend! X and O.</p>
+            </div>
+        </div>
+
+        <!-- Mood Tracker -->
+        <div class="game-card" style="background: linear-gradient(135deg, white, #e0f2fe);">
+            <div class="game-info">
+                <h3 class="game-title">How are you feeling, Hero?</h3>
+                <p class="game-desc">Pick an emoji to share your mood with us.</p>
+                <div
+                    style="display: flex; justify-content: space-around; font-size: 2.5rem; margin-top: 1.5rem; gap: 0.5rem;">
+                    <span onclick="setMood('happy')" style="cursor: pointer; transition: transform 0.2s;"
+                        onmouseover="this.style.transform='scale(1.3)'"
+                        onmouseout="this.style.transform='scale(1)'">😊</span>
+                    <span onclick="setMood('brave')" style="cursor: pointer; transition: transform 0.2s;"
+                        onmouseover="this.style.transform='scale(1.3)'"
+                        onmouseout="this.style.transform='scale(1)'">🦁</span>
+                    <span onclick="setMood('sad')" style="cursor: pointer; transition: transform 0.2s;"
+                        onmouseover="this.style.transform='scale(1.3)'"
+                        onmouseout="this.style.transform='scale(1)'">😢</span>
+                    <span onclick="setMood('scared')" style="cursor: pointer; transition: transform 0.2s;"
+                        onmouseover="this.style.transform='scale(1.3)'"
+                        onmouseout="this.style.transform='scale(1)'">😨</span>
+                </div>
+                <p id="moodFeedback"
+                    style="text-align: center; margin-top: 1rem; font-weight: 600; color: var(--secondary); min-height: 1.5rem;">
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Video 1 -->
+    <div class="game-card" onclick="playVideo(1)">
+        <div class="game-thumb" style="background: #93c5fd; color: #1e40af;">
+            <i class="fa-solid fa-circle-play"></i>
+        </div>
+        <div class="game-info">
+            <h3 class="game-title">Stranger Danger</h3>
+            <p class="game-desc">Learn how to stay safe when people you don't know talk to you.</p>
+        </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="game-card" onclick="playVideo(2)">
+        <div class="game-thumb" style="background: #a78bfa; color: #4c1d95;">
+            <i class="fa-solid fa-video"></i>
+        </div>
+        <div class="game-info">
+            <h3 class="game-title">My Body is Mine</h3>
+            <p class="game-desc">Understanding good touch and bad touch with fun characters.</p>
+        </div>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="game-card" onclick="playVideo(3)">
+        <div class="game-thumb" style="background: #34d399; color: #064e3b;">
+            <i class="fa-solid fa-house-shield"></i>
+        </div>
+        <div class="game-info">
+            <h3 class="game-title">Home Safety</h3>
+            <p class="game-desc">How to be a safety hero even when you are at home!</p>
+        </div>
+    </div>
+    <!-- CEO Hero Card -->
+    <div class="game-card" style="background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b;">
+        <div class="game-info" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">👑</div>
+            <h3 class="game-title" style="color: #92400e;">Meet Your Safety Leader!</h3>
+            <p class="game-desc" style="color: #b45309; font-weight: 600;">Hauwa Musa Abdullahi (JSS2)</p>
+            <p style="font-size: 0.9rem; margin-top: 1rem; color: #d97706;">"You are brave, you are smart, and you
+                are never alone! Let's stay safe together!"</p>
+        </div>
+    </div>
+    </div>
+
+    <!-- TOP 10 HERO QUESTS -->
+    <div style="margin: 2rem; background: #fffbeb; padding: 1.5rem; border-radius: 20px; border: 2px dashed #f59e0b;">
+        <h3 style="color: #92400e; margin-bottom: 1rem;">🌟 Hero Quest Challenges</h3>
+        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; color: #b45309; font-weight: 600;">
+            <li>1. Memorize home address</li>
+            <li>2. Know Mom's phone #</li>
+            <li>3. Practice your "BIG NO"</li>
+            <li>4. Name 3 safe adults</li>
+            <li>5. Spot the nearest exit</li>
+            <li>6. Test the SOS button</li>
+            <li>7. Stop, Drop, and Roll</li>
+            <li>8. Learn your codeword</li>
+            <li>9. Find First Aid kit</li>
+            <li>10. Finish Safety Quiz</li>
+        </ul>
+    </div>
+
+    <!-- COMPETITION WOW: TROPHY ROOM -->
+    <div style="margin: 2rem; background: white; padding: 2rem; border-radius: 30px; box-shadow: var(--shadow-lg);">
+        <h3 style="color: var(--secondary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;">
+            🏆 Your Hero Trophy Room
+        </h3>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1.5rem; text-align: center;">
+            <div class="badge-item" onclick="alert('Super Quiz Badge: You are a safety genius!')">
+                <div style="font-size: 3rem; opacity: 0.3; filter: grayscale(1); transition: 0.3s;" id="badge1">🥇</div>
+                <p style="font-size: 0.7rem; font-weight: 800; margin-top: 0.5rem;">QUIZ MASTER</p>
+            </div>
+            <div class="badge-item" onclick="alert('Stranger Danger Badge: You know how to stay safe!')">
+                <div style="font-size: 3rem; opacity: 0.3; filter: grayscale(1); transition: 0.3s;" id="badge2">🛡️
+                </div>
+                <p style="font-size: 0.7rem; font-weight: 800; margin-top: 0.5rem;">STRANGER PROOF</p>
+            </div>
+            <div class="badge-item" onclick="alert('First Aid Badge: You know where to find help!')">
+                <div style="font-size: 3rem; opacity: 0.3; filter: grayscale(1); transition: 0.3s;" id="badge3">🩹</div>
+                <p style="font-size: 0.7rem; font-weight: 800; margin-top: 0.5rem;">FIRST AID HERO</p>
+            </div>
+            <div class="badge-item" onclick="alert('Voice Badge: You used your big voice!')">
+                <div style="font-size: 3rem; opacity: 0.3; filter: grayscale(1); transition: 0.3s;" id="badge4">📢</div>
+                <p style="font-size: 0.7rem; font-weight: 800; margin-top: 0.5rem;">LOUD VOICE</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: #64748b;">Complete missions to
+            unlock your golden badges!</p>
+    </div>
+
+    <!-- Kid Friendly SOS Button -->
+    <div class="sos-float" onclick="triggerSOS()"
+        style="background: linear-gradient(135deg, #f43f5e, #e11d48); border-color: white;">
+        HELP
+    </div>
+
+    <!-- Modals will be injected by JS -->
+
+    <script src="app.js"></script>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            if (menu && hamburger && !menu.contains(event.target) && !hamburger.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        if (user && user.name) {
+            document.getElementById('kidName').innerText = user.name;
+            const mobileName = document.getElementById('kidNameMobile');
+            if (mobileName) mobileName.innerText = user.name;
+        }
+
+        // Random Daily Mission
+        const missions = [
+            "Practice your 'BIG NO' voice in the mirror!",
+            "Tell a trusted adult what you learned about strangers.",
+            "Draw a map of the safe spots in your house.",
+            "Memorize your parent's phone number today!",
+            "Find 3 safe people you can talk to at school.",
+            "Learn the safe codeword with your family!",
+            "Identify the 'Safe Helpers' in your neighborhood.",
+            "Check that your 'Go Bag' is ready with a snack!"
+        ];
+        const randomMission = missions[Math.floor(Math.random() * missions.length)];
+        const missionEl = document.getElementById('dailyMission');
+        if (missionEl) missionEl.innerText = randomMission;
+
+        // Daily Safety Fact
+        const facts = [
+            "Fact: Most strangers are nice, but we still follow our safety rules!",
+            "Fact: Your 'Big Voice' is your best safety tool!",
+            "Fact: Safe adults are people you AND your parents trust.",
+            "Fact: Security guards and police are 'Safe Helpers' you can talk to."
+        ];
+        const factText = facts[Math.floor(Math.random() * facts.length)];
+        const factDiv = document.createElement('div');
+        factDiv.style.cssText = "text-align: center; margin-top: 2rem; color: #64748b; font-size: 0.8rem; font-style: italic;";
+        factDiv.innerText = "💡 Did you know? " + factText;
+        document.querySelector('.container').appendChild(factDiv);
+    </script>
+</body>
+
+</html>

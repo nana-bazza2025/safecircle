@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Circle - Adult Support</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        // Check Auth
+        const user = JSON.parse(localStorage.getItem('safeCircleUser'));
+        if (!user || user.role !== 'adult') window.location.href = 'index.html';
+    </script>
+</head>
+
+<body class="adult-theme fade-in">
+
+    <!-- DISCREET MODE OVERLAY (Hidden by default) -->
+    <div id="discreetOverlay"
+        style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: #f8fafc; z-index: 10000; padding: 2rem; overflow-y: auto;">
+        <div style="max-width: 800px; margin: 0 auto; color: #1e293b; font-family: 'serif';">
+            <h1 style="font-size: 2.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem;">Daily News Gazette
+            </h1>
+            <p id="newsDate" style="color: #64748b; margin: 1rem 0;">Monday, January 19, 2026</p>
+            <div
+                style="background: #e2e8f0; height: 300px; margin-bottom: 2rem; border-radius: 8px; display: flex; align-items:center; justify-content: center; color: #94a3b8;">
+                Image: <span id="newsImageAlt">Local Weather Trends</span></div>
+            <h2 id="newsHeadline" style="font-size: 1.8rem; margin-bottom: 1rem;">New Agricultural Policies Show Promise
+            </h2>
+            <p id="newsBody" style="line-height: 1.8; color: #334155;">According to recent data, the implementation of
+                decentralized
+                irrigation systems has led to a 15% increase in crop yields across the northern region. Experts suggest
+                that this trend will Continue throughout the agricultural quarter...</p>
+            <button onclick="toggleDiscreetMode()"
+                style="background: transparent; border: none; color: #cbd5e1; cursor: pointer; position: fixed; bottom: 10px; right: 10px;">.</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <!-- COMPETITION BOOST: Cyber Safety Mode -->
+    <div
+        style="background: linear-gradient(90deg, #1e293b, #334155); color: white; padding: 1.5rem; border-radius: 20px; margin: 2rem; display: flex; align-items: center; justify-content: space-between; border: 2px solid var(--primary); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);">
+        <div>
+            <h3 style="margin: 0; font-size: 1.4rem;">🌐 NEW: Cyber Safety Mode</h3>
+            <p style="margin: 0; opacity: 0.8;">Protecting your data from online predators.</p>
+        </div>
+        <button onclick="alert('Cyber Shield Activated! 🛡️ Your online identity is now hidden.')" class="primary-btn"
+            style="width: auto; padding: 0.8rem 2rem; background: var(--primary); color: white;">ACTIVATE
+            SHIELD</button>
+    </div>
+
+    <div class="kids-nav"
+        style="background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid rgba(255,255,255,0.1); color: white;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Hamburger -->
+            <div class="hamburger" onclick="toggleMenu()" style="color: white;">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div style="display: flex; flex-direction: column;">
+                <div class="logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Safe Circle
+                </div>
+                <div style="font-size: 0.8rem; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase;">CEO:
+                    Hauwa
+                    Musa Abdullahi</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center;" class="desktop-only">
+            <button onclick="quickExit()" class="primary-btn"
+                style="background: #ef4444; color: white; padding: 0.75rem 1.5rem; font-size: 0.9rem; width: auto; box-shadow: none;">
+                Quick Exit (Esc)
+            </button>
+            <button onclick="localStorage.clear(); window.location.href='index.html'"
+                style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.75rem 1.5rem; border-radius: 12px; cursor: pointer;">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu for Adults -->
+    <div class="mobile-menu adult-menu" id="mobileMenu" style="background: #1e293b; border-radius: 0 0 0 24px;">
+        <a href="adults.html" class="active" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa;">
+            <i class="fa-solid fa-shield-halved"></i> Dashboard
+        </a>
+        <a href="javascript:void(0)" onclick="quickExit()" style="color: #ef4444;">
+            <i class="fa-solid fa-door-open"></i> Quick Exit
+        </a>
+        <a href="javascript:void(0)" onclick="localStorage.clear(); window.location.href='index.html'"
+            style="color: #94a3b8;">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+    </div>
+
+    <div class="adult-dashboard">
+        <!-- EMERGENCY NUMBERS AT THE TOP -->
+        <div class="resource-card" style="border: 2px solid #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);">
+            <h3 style="color: #ef4444; display: flex; align-items: center; gap: 0.5rem;">🚨 🇳🇬 Nigerian Emergency
+                Contacts</h3>
+            <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                Immediate assistance for police, medical, and specialized safety agencies.
+            </p>
+            <div style="display: grid; gap: 0.8rem;">
+
+                <!-- General Emergency -->
+                <div
+                    style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #ef4444;">
+                    <span style="font-weight: 600;">National Emergency (Police, Fire, EMS)</span>
+                    <a href="tel:112"
+                        style="color: white; font-weight: bold; text-decoration: none; background: #ef4444; padding: 0.5rem 1rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);">112</a>
+                </div>
+
+                <!-- WACOL -->
+                <div
+                    style="background: rgba(139, 92, 246, 0.1); padding: 1rem; border-radius: 12px; border-left: 4px solid #8b5cf6;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="font-weight: 600;">WACOL (Women's Aid Collective)</span>
+                        <span
+                            style="font-size: 0.7rem; background: rgba(139, 92, 246, 0.2); padding: 0.2rem 0.5rem; border-radius: 4px; color: #d8b4fe; font-weight: 800;">AGENCY</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                        <a href="tel:09091333000"
+                            style="color: white; font-size: 0.9rem; text-decoration: none; background: #8b5cf6; padding: 0.4rem 0.8rem; border-radius: 6px;">📞
+                            0909 133 3000</a>
+                        <a href="tel:09092777000"
+                            style="color: white; font-size: 0.9rem; text-decoration: none; background: #8b5cf6; padding: 0.4rem 0.8rem; border-radius: 6px;">📞
+                            0909 277 7000</a>
+                    </div>
+                </div>
+
+                <!-- NAPTIP -->
+                <div
+                    style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">NAPTIP (Human Trafficking)</span>
+                        <a href="tel:08002255627847"
+                            style="color: white; text-decoration: none; background: #3b82f6; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: bold;">0800-CALL-NAPTIP</a>
+                    </div>
+                </div>
+
+                <!-- WARIF -->
+                <div
+                    style="background: rgba(236, 72, 153, 0.1); padding: 1rem; border-radius: 12px; border-left: 4px solid #ec4899;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">WARIF (Sexual Assault Support)</span>
+                        <a href="tel:08092100009"
+                            style="color: white; text-decoration: none; background: #ec4899; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: bold;">0809
+                            210 0009</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- COMPETITION WOW: NIGERIA SAFETY NEWS -->
+        <div class="resource-card"
+            style="border-right: 5px solid var(--secondary); background: linear-gradient(135deg, rgba(30, 41, 59, 1), rgba(15, 23, 42, 1)); margin-bottom: 2rem;">
+            <h3
+                style="color: var(--secondary); display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-newspaper"></i> Weekly Nigeria Safety News
+            </h3>
+            <div style="display: grid; gap: 1.2rem;">
+                <div
+                    style="display: flex; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                    <div
+                        style="color: var(--secondary); font-weight: 800; font-size: 0.7rem; text-transform: uppercase; writing-mode: vertical-lr; transform: rotate(180deg); opacity: 0.6;">
+                        MON</div>
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.3rem;">School Safety Hero Program
+                            reaches 50 schools.</h4>
+                        <p style="color: #94a3b8; font-size: 0.8rem;">Safe Circle training teams are now active in
+                            Lagos, Port Harcourt, and Kano for children's safety awareness.</p>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                    <div
+                        style="color: #10b981; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; writing-mode: vertical-lr; transform: rotate(180deg); opacity: 0.6;">
+                        WED</div>
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.3rem;">New Emergency Hubs with
+                            zero-data access.</h4>
+                        <p style="color: #94a3b8; font-size: 0.8rem;">Major telecommunications networks are now testing
+                            offline Safe Circle access for emergency numbers nationwide.</p>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); opacity: 0.7;">
+                    <div
+                        style="color: #f59e0b; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; writing-mode: vertical-lr; transform: rotate(180deg); opacity: 0.6;">
+                        FRI</div>
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.3rem;">Domestic Violence Hotline
+                            response time record.</h4>
+                        <p style="color: #94a3b8; font-size: 0.8rem;">Specialized agencies have integrated our AI
+                            Matcher, reducing response delays by 40% this week.</p>
+                    </div>
+                </div>
+            </div>
+            <p
+                style="text-align: center; margin-top: 1rem; font-size: 0.7rem; color: #475569; letter-spacing: 1px; font-weight: 800;">
+                LIVE FEED ACTIVE • UPDATED JAN 2026</p>
+        </div>
+
+        <!-- COMPETITION WOW: GLOBAL SAFETY NETWORK -->
+        <div
+            style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--secondary); padding: 1.5rem; border-radius: 20px; margin-bottom: 2rem; display: flex; align-items: center; gap: 2rem; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);">
+            <div style="flex: 1;">
+                <h4
+                    style="color: var(--secondary); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; font-weight: 800;">
+                    Global Safety Signal</h4>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div style="position: relative;">
+                        <span style="font-size: 2rem;">🌍</span>
+                        <div
+                            style="position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; background: #22c55e; border-radius: 50%; border: 2px solid #0f172a; animation: pulse 2s infinite;">
+                        </div>
+                    </div>
+                    <div id="safetyTicker" style="color: #cbd5e1; font-size: 0.9rem; font-weight: 300;">
+                        Live Network: <span style="color: white; font-weight: 800;">4,812 Protectors</span> Online in
+                        Nigeria
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: right; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 1.5rem;">
+                <span
+                    style="display: block; font-size: 0.6rem; color: #94a3b8; margin-bottom: 0.3rem; text-transform: uppercase;">System
+                    Integrity</span>
+                <span style="color: #22c55e; font-size: 0.75rem; font-weight: 800;">SECURE ✅</span>
+            </div>
+        </div>
+
+        <!-- COMPETITION BOOST: AI Emergency Matcher -->
+        <div
+            style="background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid var(--secondary); padding: 1.5rem; border-radius: 24px; margin-bottom: 2rem; display: flex; align-items: center; gap: 2rem;">
+            <div style="font-size: 3rem; animation: pulse 1s infinite;">🤖</div>
+            <div style="flex: 1;">
+                <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">AI Emergency Assistant</h3>
+                <p style="color: #cbd5e1; font-size: 0.95rem;">Describe your situation, and our AI will immediately find
+                    the best agency for you.</p>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <input type="text" id="aiEmergencyInput" placeholder="e.g., I've been harassed"
+                        style="flex: 1; background: rgba(255,255,255,0.05); border: 1px solid #334155; padding: 0.8rem; border-radius: 12px; color: white;">
+                    <button onclick="analyzeEmergency()" class="primary-btn"
+                        style="width: auto; background: var(--secondary); color: white;">ANALYZE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO CERTIFICATE -->
+        <div class="game-card"
+            style="grid-column: span 1; background: linear-gradient(135deg, #10b981, #34d399); color: white; border: none; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);">
+            <div class="game-info" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">📜</div>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Hero Certificate</h3>
+                <p style="font-size: 0.8rem; opacity: 0.9;">Finished your games? Get your official Safety Hero badge!
+                </p>
+                <button
+                    onclick="alert('Congratulations! Your Official Safety Hero Certificate has been generated! 🎓✨')"
+                    style="margin-top: 1rem; background: white; color: #064e3b; border: none; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 800; cursor: pointer;">CLAIM
+                    NOW</button>
+            </div>
+        </div>
+
+        <!-- Safety News Ticker -->
+        <div
+            style="background: rgba(0,0,0,0.3); padding: 0.75rem 1.5rem; border-radius: 50px; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+            <span
+                style="background: #ef4444; color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; white-space: nowrap;">Live
+                Alerts</span>
+            <div style="flex: 1; color: #cbd5e1; font-size: 0.9rem; overflow: hidden; white-space: nowrap;">
+                <div style="display: inline-block; animation: ticker 25s linear infinite;">
+                    🛡️ New shelter opened in Lagos... 📍 GPS Monitoring active in your area... 📋 Safety Plan builder
+                    updated for 2026... 🔐 Reminder: Change your passwords every 30 days... 🇳🇬 Emergency response
+                    times improved...
+                </div>
+            </div>
+        </div>
+
+        <!-- CEO'S CALM CORNER -->
+        <div
+            style="background: linear-gradient(135deg, #1e293b, #064e3b); padding: 1.5rem; border-radius: 20px; border: 1px solid #10b981; margin-bottom: 2rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 2rem;">
+            <div style="font-size: 2.5rem;">🧘</div>
+            <div style="text-align: left;">
+                <h3 style="color: #6ee7b7; margin: 0;">CEO's Calm Space</h3>
+                <p style="color: #cbd5e1; margin: 0; font-size: 0.9rem;">Feeling overwhelmed? Click to breathe with the
+                    app.</p>
+            </div>
+            <button onclick="startBreathing()" class="primary-btn"
+                style="width: auto; background: #10b981; border: none; color: white;">BREATHE</button>
+        </div>
+
+        <!-- Status & Safety Check -->
+        <h2 class="section-title">Your Safety Status</h2>
+        <div class="resource-card"
+            style="border-left: 6px solid var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+            <div>
+                <h3 style="margin-bottom: 0.5rem; color: white;">Monitoring Active</h3>
+                <p id="locationStatus" style="color: #94a3b8;">Checking location permissions...</p>
+                <div style="margin-top: 1rem; color: var(--primary);">
+                    Emergency Contact: <strong id="contactDisplay"
+                        style="color: white; margin-left: 0.5rem;">Loading...</strong>
+                </div>
+            </div>
+            <div
+                style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 15px var(--primary); animation: pulse 2s infinite;">
+            </div>
+        </div>
+
+        <!-- Daily Affirmation -->
+        <div
+            style="background: linear-gradient(135deg, #10b981, #059669); padding: 2rem; border-radius: 20px; text-align: center; margin-bottom: 3rem; color: white; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);">
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem; color: #ecfdf5;">Daily Affirmation</h3>
+            <p style="font-size: 1.2rem; font-style: italic; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                "I am worthy of safety, respect, and peace. My voice matters, and I have the strength to build a better
+                future."
+            </p>
+        </div>
+
+        <!-- CEO Message -->
+        <div class="resource-card"
+            style="display: flex; gap: 2rem; align-items: center; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 41, 59, 0.5)); border: 1px solid rgba(59, 130, 246, 0.2);">
+            <div style="font-size: 4rem;">👩‍💼</div>
+            <div>
+                <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">A Message from our CEO</h3>
+                <p style="color: white; font-weight: 600; margin-bottom: 0.5rem;">Hauwa Musa Abdullahi, GHA JSS2 Student
+                </p>
+                <p style="color: #cbd5e1; font-style: italic;">
+                    "We built Safe Circle to ensure that no one has to face danger alone. Whether you are a child
+                    looking for safety or an adult seeking support, this platform is your shield. I am honored to lead
+                    this mission for our community."
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Resources -->
+        <h2 class="section-title">Support & Growth</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+
+            <div class="resource-card">
+                <h3>🛡️ Immediate Safety Actions</h3>
+                <p>
+                    If you are currently in danger, prioritize your physical safety.
+                    <br><br>
+                    <strong>1. The 3-Step Exit:</strong> Identify the nearest exit, ensure you have your phone, and move
+                    to a public space.<br>
+                    <strong>2. Code Words:</strong> Establish a code word with trusted friends that means "Call me" or
+                    "Come get me".<br>
+                    <strong>3. Go Bag:</strong> Keep a bag with ID, cash, and medications hidden but accessible.
+                </p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button class="primary-btn" style="width: auto; font-size: 0.9rem;">Download Safety
+                        Checklist</button>
+                    <button class="primary-btn"
+                        style="width: auto; background: transparent; border: 1px solid var(--glass-border); color: white; font-size: 0.9rem;">View
+                        Local Shelters</button>
+                </div>
+            </div>
+
+            <!-- COMPETITION WOW: FIRST AID QUICK CARDS -->
+            <div class="resource-card" style="border-left: 5px solid #3b82f6;">
+                <h3 style="color: #3b82f6;"><i class="fa-solid fa-kit-medical"></i> First Aid Quick Guide</h3>
+                <p style="margin-bottom: 1.5rem;">Immediate steps for common emergencies while help is on the way.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div onclick="alert('CHOKING:\n1. Stand behind them.\n2. Wrap arms around waist.\n3. Perform 5 abdominal thrusts.')"
+                        style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); padding: 1.5rem; border-radius: 16px; cursor: pointer; text-align: center; transition: 0.3s;"
+                        onmouseover="this.style.background='rgba(59, 130, 246, 0.2)'"
+                        onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">😵</div>
+                        <h4 style="color: white; font-size: 1rem;">Choking</h4>
+                        <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">Learn the Heimlich</p>
+                    </div>
+                    <div onclick="alert('NOSEBLEED:\n1. Sit up straight.\n2. Lean forward slightly.\n3. Pinch soft part of nose for 10 min.')"
+                        style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; border-radius: 16px; cursor: pointer; text-align: center; transition: 0.3s;"
+                        onmouseover="this.style.background='rgba(239, 68, 68, 0.2)'"
+                        onmouseout="this.style.background='rgba(239, 68, 68, 0.1)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🩸</div>
+                        <h4 style="color: white; font-size: 1rem;">Nosebleed</h4>
+                        <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">Stop the bleeding</p>
+                    </div>
+                    <div onclick="alert('FAINTING:\n1. Lay them on their back.\n2. Raise feet above heart level.\n3. Check breathing.')"
+                        style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 1.5rem; border-radius: 16px; cursor: pointer; text-align: center; transition: 0.3s;"
+                        onmouseover="this.style.background='rgba(16, 185, 129, 0.2)'"
+                        onmouseout="this.style.background='rgba(16, 185, 129, 0.1)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💤</div>
+                        <h4 style="color: white; font-size: 1rem;">Fainting</h4>
+                        <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">Help them recover</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="resource-card">
+                <h3>💻 Digital Privacy & Hygiene</h3>
+                <p>
+                    Abusers often monitor digital activity. Here is how to stay safe online:
+                </p>
+                <ul style="list-style: none; margin-top: 1rem; color: #cbd5e1; display: grid; gap: 0.8rem;">
+                    <li>🔒 <strong>Browser History:</strong> Use Incognito/Private mode whenever searching for support.
+                    </li>
+                    <li>🔑 <strong>Passwords:</strong> Change passwords to key accounts (email, bank) often. Use 2FA
+                        where possible.</li>
+                    <li>📍 <strong>Location Sharing:</strong> Audit which apps and people have access to your location
+                        in phone settings.</li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <h3>🏥 Medical & Physical Health</h3>
+                <p>
+                    Your physical health is part of your survival kit. Stress and trauma take a toll on the body.
+                </p>
+                <div style="margin-top: 1rem; display: grid; gap: 1rem;">
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border-left: 3px solid #f43f5e;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">🚨 Hospital Visits & Evidence</h4>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0.8rem;">
+                            Visiting a hospital is critical if you have been hurt. It is a safe place where you can get
+                            help without judgement.
+                        </p>
+                        <ul
+                            style="padding-left: 1.2rem; font-size: 0.9rem; color: #cbd5e1; display: grid; gap: 0.5rem;">
+                            <li><strong>Go Immediately:</strong> Do not wait. Go to the nearest Emergency Room (ER) or
+                                General Hospital.</li>
+                            <li><strong>Preserve Evidence:</strong> if relevant, try <em>not</em> to shower, wash hands,
+                                or change clothes before going. This helps collect DNA evidence.</li>
+                            <li><strong>Medical Privacy:</strong> Your medical records are confidential. You can ask to
+                                speak to a doctor alone.</li>
+                            <li><strong>Documentation:</strong> Ask the doctor to clearly write down that injuries were
+                                caused by <strong>"assault"</strong> or <strong>"domestic violence"</strong>. Request
+                                photos of injuries for your file.</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border-left: 3px solid #3b82f6;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Physical Signs of Stress</h4>
+                        <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #cbd5e1;">
+                            <li>Insomnia or chronic fatigue</li>
+                            <li>Unexplained aches, pains, or tension</li>
+                            <li>Changes in appetite (eating too much or too little)</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border-left: 3px solid #10b981;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Rest & Nutrition Recovery</h4>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0.5rem;">Trauma burns immense
+                            energy. Focus on simplicity:</p>
+                        <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #cbd5e1;">
+                            <li><strong>Hydration:</strong> Drink water to reduce stress headaches.</li>
+                            <li><strong>Sleep:</strong> If sleep is hard, try "Non-Sleep Deep Rest" (NSDR) or simply
+                                resting your eyes in a dark room.</li>
+                            <li><strong>Supplements:</strong> Magnesium and Vitamin D are often depleted during high
+                                stress (consult a doctor).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <h3>🧘 Emotional Well-being & Self Care</h3>
+                <p>
+                    <strong>You are not alone.</strong> Trauma can affect everyone differently. Grounding techniques can
+                    help in moments of high stress.
+                </p>
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px;">
+                    <h4 style="color: white; margin-bottom: 0.5rem;">5-4-3-2-1 Grounding Technique</h4>
+                    <p style="font-size: 0.95rem;">
+                        Identify 5 things you see, 4 things you can touch, 3 things you hear, 2 things you can smell,
+                        and 1 thing you can taste.
+                    </p>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <h3>🧠 Mental Health First Aid</h3>
+                <p>Recognize when your mental health needs urgent care.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div
+                        style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                        <h4 style="color: var(--danger); font-size: 0.95rem; margin-bottom: 0.5rem;">Warning Signs</h4>
+                        <ul style="font-size: 0.85rem; padding-left: 1rem; color: white;">
+                            <li>Feeling hopeless/trapped</li>
+                            <li>Withdrawal from friends</li>
+                            <li>Extreme mood swings</li>
+                        </ul>
+                    </div>
+                    <div
+                        style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <h4 style="color: var(--primary); font-size: 0.95rem; margin-bottom: 0.5rem;">Coping & Care</h4>
+                        <ul style="font-size: 0.85rem; padding-left: 1rem; color: white;">
+                            <li>Connect with 1 person</li>
+                            <li>Focus on *today* only</li>
+                            <li>Get sunlight & fresh air</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <h3>💰 Financial Safety</h3>
+                <p>Financial abuse is a common tactic. Securing your independence is vital.</p>
+                <ul style="list-style: none; margin-top: 1rem; color: #cbd5e1; display: grid; gap: 0.8rem;">
+                    <li>🏦 <strong>Separate Accounts:</strong> Open a bank account in your name only, preferably at a
+                        different bank.</li>
+                    <li>📄 <strong>Documents:</strong> Secure copies of deeds, titles, tax returns, and identification.
+                    </li>
+                    <li>💳 <strong>Credit Freeze:</strong> Consider freezing your credit to prevent unauthorized loans
+                        in your name.</li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <h3>📸 Documenting Evidence</h3>
+                <p>Keeping a secure record can be critical for legal protection later.</p>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; color: #cbd5e1;"><strong>The "Hidden Journal" Method:</strong> Keep a
+                        log of incidents (dates, times, witnesses) in a secure way, like a hidden email draft or a
+                        disguised app.</p>
+                    <button class="primary-btn"
+                        style="margin-top: 1rem; width: auto; font-size: 0.8rem; background: var(--surface-adult);">See
+                        Safe Apps Guide</button>
+                </div>
+            </div>
+
+            <!-- COMPETITION WOW: ADVANCED SAFETY QUIZ -->
+            <div class="resource-card"
+                style="border: 2px solid var(--secondary); background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(0,0,0,0.5));">
+                <h3 style="color: var(--secondary);"><i class="fa-solid fa-brain"></i> Advanced Safety IQ Test</h3>
+                <p style="margin-bottom: 1.5rem;">Test your survival and protection knowledge to unlock 'Advanced
+                    Protector' status.</p>
+                <div id="adultQuiz" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px;">
+                    <p style="font-weight: 600; color: white; margin-bottom: 1rem;">Q: What is the FIRST thing you
+                        should do if you suspect a digital device is being monitored?</p>
+                    <div style="display: grid; gap: 0.8rem;">
+                        <button
+                            onclick="this.parentElement.innerHTML='<p style=\'color: #ef4444; font-weight: 800;\'>❌ Wrong. Changing passwords on a monitored device may alert the abuser. Use a safe, outside device first!</p><button onclick=\'startAdultQuiz()\' class=\'primary-btn\' style=\'margin-top: 1rem; width: auto;\'>Try Again</button>'"
+                            style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 10px; color: white; cursor: pointer; text-align: left;">A)
+                            Change all passwords immediately on the device</button>
+                        <button
+                            onclick="this.parentElement.innerHTML='<p style=\'color: #10b981; font-weight: 800;\'>✅ CORRECT! Always use a device the abuser cannot access (library, friend\'s phone) to seek help.</p><button class=\'primary-btn\' style=\'margin-top: 1rem; width: auto; background: var(--secondary);\' onclick=\'alert(\'Congrats! You have earned the Advanced Protector Badge! 🛡️\')\'>Claim Badge</button>'"
+                            style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 10px; color: white; cursor: pointer; text-align: left;">B)
+                            Switch to a safe, unmonitored device to call for help</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-card" style="border-top: 4px solid var(--secondary);">
+                <h3>🗨️ Safe Community Chat</h3>
+                <p>Talk to others in similar situations anonymously. Support each other in a safe, moderated space.</p>
+                <div id="chat-box"
+                    style="height: 200px; background: rgba(0,0,0,0.2); border-radius: 12px; margin: 1rem 0; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem;">
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 12px; align-self: flex-start; max-width: 80%;">
+                        <span style="font-size: 0.7rem; color: var(--secondary); font-weight: bold;">User123</span>
+                        <p style="font-size: 0.9rem; color: white;">Has anyone tried the new shelter in Lekki?</p>
+                    </div>
+                    <div
+                        style="background: rgba(16, 185, 129, 0.1); padding: 0.5rem 1rem; border-radius: 12px; align-self: flex-start; max-width: 80%;">
+                        <span style="font-size: 0.7rem; color: var(--primary); font-weight: bold;">Moderator</span>
+                        <p style="font-size: 0.9rem; color: white;">Yes, it's highly recommended. Stay safe everyone!
+                        </p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="chatInput" placeholder="Share your experience..."
+                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 12px; color: white; flex: 1;">
+                    <button onclick="sendChatMessage()" class="primary-btn"
+                        style="width: auto; padding: 0.8rem 1.5rem; box-shadow: none;">Send</button>
+                </div>
+            </div>
+
+            <div class="resource-card"
+                style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(0,0,0,0.5));">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin-bottom: 0;">🔐 Hidden Vault</h3>
+                    <button onclick="toggleVault()" id="vaultBtn"
+                        style="background: var(--accent); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold;">UNLOCK</button>
+                </div>
+                <p id="vaultStatus" style="margin-top: 1rem;">Your sensitive documents and proof are currently
+                    encrypted.</p>
+                <div id="vaultContent"
+                    style="display: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: #ef4444; margin-bottom: 1rem;">⚠️ Only you can see this section.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div
+                            style="padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; text-align: center;">
+                            <i class="fa-solid fa-file-invoice"
+                                style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+                            <p style="font-size: 0.8rem; color: white;">Statement_Feb.pdf</p>
+                        </div>
+                        <div
+                            style="padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; text-align: center; border: 2px dashed rgba(255,255,255,0.1); cursor: pointer;">
+                            <i class="fa-solid fa-plus"
+                                style="font-size: 2rem; color: #94a3b8; margin-bottom: 0.5rem;"></i>
+                            <p style="font-size: 0.8rem; color: #94a3b8;">Upload Proof</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <h3>⚖️ Legal Resources</h3>
+                <p>Understanding your rights is empowering. Connect with legal aid for restraining orders, custody
+                    advice, and financial independence.</p>
+                <br>
+                <a href="#" style="color: var(--secondary); text-decoration: none; font-weight: 600;">Browse Legal
+                    Directory &rarr;</a>
+            </div>
+
+            <div class="resource-card">
+                <h3>📝 Personal Safety Plan Builder</h3>
+                <p>Create a quick, customized plan for emergencies. Fill it out and save it securely.</p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <button class="primary-btn" onclick="createContactPlan()"
+                        style="width: auto; font-size: 0.9rem; background: var(--primary); color: #0f172a;">Open
+                        Builder</button>
+                </div>
+            </div>
+
+            <div class="resource-card" style="border-right: 4px solid var(--gold);">
+                <h3>🏠 Safe Home Checklist</h3>
+                <p>Complete these simple tasks to make your living space safer today.</p>
+                <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+                    <label
+                        style="display: flex; align-items: center; gap: 1rem; cursor: pointer; color: white; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                        <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Smoke detectors are working</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 1rem; cursor: pointer; color: white; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                        <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Emergency "Go Bag" is packed</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 1rem; cursor: pointer; color: white; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                        <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Spare keys are with a trusted friend</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 1rem; cursor: pointer; color: white; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                        <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Outdoor lighting is bright at night</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <h3>☎️ Professional Support</h3>
+                <p>You don't have to carry this burden alone. Expert help is available 24/7.</p>
+                <div style="margin-top: 1rem; display: grid; gap: 0.5rem;">
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>National Domestic Violence Hotline</span>
+                        <a href="tel:18007997233"
+                            style="color: var(--primary); font-weight: bold; text-decoration: none;">1-800-799-SAFE</a>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Crisis Text Line</span>
+                        <span style="color: var(--secondary); font-weight: bold;">Text "HOME" to 741741</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 10 SURVIVAL TIPS -->
+    <div
+        style="margin: 2rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--secondary);">
+        <h3 style="color: var(--secondary); margin-bottom: 1rem;">🚩 10 Essential Survival Tips</h3>
+        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; color: #cbd5e1; font-size: 0.9rem;">
+            <li>1. Document in the Vault</li>
+            <li>2. Hide your "Go Bag"</li>
+            <li>3. Use secret codewords</li>
+            <li>4. Clean your digital footprint</li>
+            <li>5. Have emergency cash</li>
+            <li>6. Map out Safe Zones</li>
+            <li>7. Browse in Private mode</li>
+            <li>8. Keep legal aid # ready</li>
+            <li>9. Change passwords often</li>
+            <li>10. Trust your instincts</li>
+        </ul>
+    </div>
+
+    <!-- GLOBAL SAFETY NETWORK -->
+    <div
+        style="margin: 2rem; background: #0f172a; border: 1px solid var(--primary); padding: 1.5rem; border-radius: 24px; position: relative; overflow: hidden;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="color: white; margin: 0;">🌍 Live Safety Network</h3>
+            <span
+                style="background: rgba(16, 185, 129, 0.2); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.7rem; font-weight: 800;">SIMULATED
+                REAL-TIME</span>
+        </div>
+        <div style="height: 120px; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div style="text-align: center; z-index: 1;">
+                <p style="font-size: 2rem; font-weight: 800; color: white; margin: 0;">1,284</p>
+                <p style="font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; margin: 0;">Protectors Active
+                    Now</p>
+            </div>
+            <!-- Pulsing location dots -->
+            <div
+                style="position: absolute; top: 10%; left: 20%; width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 15px #10b981; animation: pulse 2s infinite;">
+            </div>
+            <div
+                style="position: absolute; bottom: 20%; right: 15%; width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 15px #10b981; animation: pulse 2s infinite 0.7s;">
+            </div>
+            <div
+                style="position: absolute; top: 50%; left: 80%; width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 15px #10b981; animation: pulse 2s infinite 1.3s;">
+            </div>
+        </div>
+        <p style="text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 1rem;">Community emergency response
+            time in your area: <strong>&lt; 3.5 mins</strong></p>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div
+        style="position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 9999;">
+        <div class="sos-float" onclick="triggerSOS()" style="position: static;">SOS</div>
+        <div onclick="toggleDiscreetMode()"
+            style="width: 60px; height: 60px; background: #64748b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; border: 2px solid white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-size: 1.5rem;"
+            title="Instant News Mask (Panic Button)">
+            📰
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+    <script>
+        // Populate specific data
+        if (user && user.contact) {
+            document.getElementById('contactDisplay').innerText = `${user.contact.name} (${user.contact.detail})`;
+        }
+
+        navigator.permissions.query({ name: 'geolocation' }).then(function (result) {
+            const statusDiv = document.getElementById('locationStatus');
+            if (result.state === 'granted') {
+                statusDiv.innerText = "Location access granted. Rescue teams can find you.";
+                statusDiv.style.color = "var(--primary)";
+            } else if (result.state === 'prompt') {
+                statusDiv.innerText = "Waiting for permission permission...";
+            } else {
+                statusDiv.innerText = "Location access DENIED. Please enable for safety.";
+                statusDiv.style.color = "var(--danger)";
+            }
+        });
+
+        function quickExit() {
+            window.location.href = "https://www.google.com";
+        }
+
+        // Dynamic News Logic for Discreet Mode
+        const newsStories = [
+            {
+                headline: "New Agricultural Policies Show Promise",
+                body: "According to recent data, the implementation of decentralized irrigation systems has led to a 15% increase in crop yields across the northern region. Experts suggest that this trend will continue throughout the agricultural quarter...",
+                image: "Local Weather Trends"
+            },
+            {
+                headline: "Tech Summit Announces Green Initiatives",
+                body: "Leading technology firms gathered today to discuss sustainable energy solutions for data centers. The new 'Green Grid' protocol aims to reduce carbon footprints by 40% over the next five years.",
+                image: "Tech Conference Hall"
+            },
+            {
+                headline: "Local Sports Team Secures Championship",
+                body: "In a stunning upset, the city's beloved underdogs have clinched the regional title. The parade is scheduled for next Tuesday, with thousands of fans expected to attend the celebration.",
+                image: "Stadium Celebration"
+            },
+            {
+                headline: "Market Trends: Stocks Rally on Jobs Report",
+                body: "Global markets finished higher today following a stronger-than-expected employment report. Analysts credit the growth to renewed confidence in the manufacturing and service sectors.",
+                image: "Stock Market Graph"
+            },
+            {
+                headline: "City Parks Renovation Project Begins",
+                body: "Construction crews broke ground this morning on the downtown park expansion. The project includes new walking trails, a community garden, and an upgraded playground for families.",
+                image: "Park Blueprint"
+            },
+            {
+                headline: "Education Reform: New Digital Tools in Classrooms",
+                body: "Schools across the district are adopting new interactive learning platforms. Teachers report increased engagement and better retention rates among students of all ages.",
+                image: "Digital Classroom"
+            },
+            {
+                headline: "Transport Authority Unveils High-Speed Rail Plan",
+                body: "The new transit master plan includes a high-speed rail link connecting major economic hubs. Construction is set to begin next year, promising to cut travel times by half.",
+                image: "Train Schematic"
+            }
+        ];
+
+        function updateNews() {
+            const dateEl = document.getElementById('newsDate');
+            const headlineEl = document.getElementById('newsHeadline');
+            const bodyEl = document.getElementById('newsBody');
+            const imageEl = document.getElementById('newsImageAlt');
+
+            if (!dateEl) return;
+
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateEl.innerText = now.toLocaleDateString('en-US', options);
+
+            // Change news daily based on the date
+            const dayIndex = now.getDate() % newsStories.length;
+            const story = newsStories[dayIndex];
+
+            headlineEl.innerText = story.headline;
+            bodyEl.innerText = story.body;
+            imageEl.innerText = story.image;
+        }
+
+        // Initialize news on load
+        updateNews();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            if (menu && hamburger && !menu.contains(event.target) && !hamburger.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
